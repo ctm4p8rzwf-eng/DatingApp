@@ -1,1 +1,1 @@
-{"name": "dating diary", "short_name": "dating diary", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#fbf6f4", "theme_color": "#866080", "icons": [{"src": "diary-cloud-v4-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
+{"name": "dating diary", "short_name": "dating diary", "lang": "de", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#ffffff", "theme_color": "#ffffff", "icons": [{"src": "cloud-blue-v5-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
