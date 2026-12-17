@@ -75,13 +75,8 @@ dialog::backdrop{background:#23132b55;backdrop-filter:blur(5px)}
 @media(max-width:380px){.theme-options,.stats{grid-template-columns:1fr}.section-heading{flex-wrap:wrap}.person-state{position:static;display:block}.person-cover:has(.person-state){aspect-ratio:auto}.person-cover:has(.person-state) :is(.avatar,.person-photo){height:108px}.action-tile{padding:11px}.theme-preview-row{flex-wrap:wrap}.relationship-years{grid-template-columns:1fr}}
 .action-tile small{margin-top:auto}.option-set:has(#period) .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.option-set:has(#period) button{padding:7px 2px}.option-set:has(#period){margin-bottom:10px}
 
-.header-cloud{display:block;width:36px;height:36px;background:var(--accent);border-radius:11px;isolation:isolate;overflow:hidden;margin-right:10px}
-.header-cloud img{display:block;width:100%;height:100%;mix-blend-mode:luminosity}
-html[data-theme=berry] .header-cloud img{mix-blend-mode:normal}
-html[data-theme=sky] .header-cloud,.swatch.sky,.theme-choice[aria-pressed=true] .swatch.sky{background:var(--sky-blue)}
-html[data-theme=sky] .header-cloud img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.7)}
 :root{--sky-blue:#69b9ed}
-html[data-theme=sun] .header-cloud{background:#e5ac0d}
+.swatch.sky,.theme-choice[aria-pressed=true] .swatch.sky{background:var(--sky-blue)}
 header .settings-button{margin-left:auto}
 .action-tile strong,.action-tile small{color:var(--accent)}
 .person-caption .name-status,.person-row .name-status{display:flex;align-items:center;gap:4px}
@@ -224,13 +219,23 @@ html[data-theme=sky] .mood-scale button[aria-pressed=true]{background:var(--soft
 .curve-day[aria-pressed=true] b{background:var(--accent);color:white}
 .curve-ticks{position:absolute;left:0;right:0}
 .curve-ticks span{position:absolute;top:195px;transform:translateX(-50%);color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+main{position:relative;--edge:18px;padding-top:calc(12px + env(safe-area-inset-top))}
+header{position:absolute;inset:calc(12px + env(safe-area-inset-top)) calc(var(--edge) - 6px) auto auto;transform:none;width:44px;height:44px;padding:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+#daily-form>.section-heading,#app>.page-heading:first-child,#app>h1:first-child{margin-right:46px;min-height:44px}
+#daily-form>.section-heading{margin-bottom:10px;flex-wrap:wrap;gap:4px 8px}
+#app>h1:first-child{display:flex;align-items:center}
+#app>.page-heading:first-child{align-items:flex-start}
+#app>.page-heading:first-child h1{line-height:44px}
+#app>.back:first-child{margin-top:0;max-width:calc(100% - 46px);margin-bottom:12px}
+#day-label{font-size:14px}
+@media(max-width:355px){main{--edge:12px}#mood-title{font-size:23px}}
 </style><div id="splash" role="status" aria-label="Dala wird geladen"><img src="sky-v7-512.png" alt="" width="144" height="144" fetchpriority="high"></div><svg class="watermark" viewBox="0 0 420 900" preserveAspectRatio="none" aria-hidden="true">
 <path fill="var(--soft)" opacity=".78" d="M0 0H420V260C326 220 348 71 185 128S28 208 0 186Z"/>
 <path fill="var(--tint)" opacity=".32" d="M0 0H420V128C328 87 310 33 191 80S42 133 0 97Z"/>
 <path fill="var(--soft)" opacity=".82" d="M0 425C127 398 174 674 420 455V900H0Z"/>
 <path fill="var(--wash)" d="M0 544C160 509 154 776 420 531V900H0Z"/>
 <path fill="var(--tint)" opacity=".35" d="M0 815C177 594 255 841 420 644V900H0Z"/>
-<g fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"><path d="M0 154C134 203 252 -51 420 208"/><path d="M0 482C196 453 128 739 420 500"/><path d="M0 846C148 619 302 886 420 700"/></g></svg><main><header><span class="header-cloud" aria-hidden="true"><img src="cloud-original-v6-180.png" alt=""></span><span class="brand">Dala</span><button class="settings-button" data-view="settings" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-.8 2.4-2.5.5-2 3.4 1.7 2-.4 2.6 1.8 3.2 2.5-.2L12 19l2.7-2.1 2.5.2 1.8-3.2-.4-2.6 1.7-2-2-3.4-2.5-.5L15 3Z"/><circle cx="12" cy="11" r="3"/></svg></button></header><section id="app"></section><div id="announcement" role="status" aria-live="polite"></div></main><nav hidden aria-label="Hauptnavigation"><button data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Start</span></button><button data-view="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 3v18m4-12h4m-4 4h3"/></svg><span>Tagebuch</span></button><button data-view="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4m8-4v4M4 10h16M8 14h3m-3 3h7"/></svg><span>Meine Dates</span></button><button data-view="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg><span>wrapped</span></button></nav><script>document.body.dataset.auth='true';window.addEventListener('load',()=>setTimeout(()=>{if(document.getElementById('splash')){document.getElementById('splash').remove();document.body.classList.add('auth-ready');document.querySelectorAll('#unlock-form,.auth-help').forEach(el=>el.inert=false)}},12000));</script><script type="module">const people=[];
+<g fill="none" stroke="#fff" stroke-width="1.5" opacity=".8"><path d="M0 154C134 203 252 -51 420 208"/><path d="M0 482C196 453 128 739 420 500"/><path d="M0 846C148 619 302 886 420 700"/></g></svg><main><header><button class="settings-button" data-view="settings" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3-.8 2.4-2.5.5-2 3.4 1.7 2-.4 2.6 1.8 3.2 2.5-.2L12 19l2.7-2.1 2.5.2 1.8-3.2-.4-2.6 1.7-2-2-3.4-2.5-.5L15 3Z"/><circle cx="12" cy="11" r="3"/></svg></button></header><section id="app"></section><div id="announcement" role="status" aria-live="polite"></div></main><nav hidden aria-label="Hauptnavigation"><button data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Start</span></button><button data-view="diary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 3v18m4-12h4m-4 4h3"/></svg><span>Tagebuch</span></button><button data-view="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4m8-4v4M4 10h16M8 14h3m-3 3h7"/></svg><span>Meine Dates</span></button><button data-view="insights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7"/></svg><span>wrapped</span></button></nav><script>document.body.dataset.auth='true';window.addEventListener('load',()=>setTimeout(()=>{if(document.getElementById('splash')){document.getElementById('splash').remove();document.body.classList.add('auth-ready');document.querySelectorAll('#unlock-form,.auth-help').forEach(el=>el.inert=false)}},12000));</script><script type="module">const people=[];
 function createPerson(alias, mode, source='', note='', date=null){
  if(!alias.trim()) throw Error('Bitte gib einen Spitznamen ein.');
  if(!['before','after','past','friend'].includes(mode)) throw Error('Bitte wähle einen Einstieg.');
@@ -398,8 +403,9 @@ function personTile(p){return `<button class="person-tile" data-person="${p.id}"
 
 function home(returnTo=null){if(typeof returnTo!=="function")returnTo=null;active('home');
 show(`
-<form id="daily-form" class="journal card">
+<form id="daily-form">
 <div class="section-heading"><h1 id="mood-title">Tagesupdate</h1><label class="day-control">${uiIcon('calendar')}<span id="day-label">Heute</span><input id="update-day" type="date" aria-label="Datum" required value="${todayKey()}" max="${todayKey()}"></label></div>
+<div class="journal card">
 <button type="button" id="open-story" aria-haspopup="dialog"><span>Was ist heute passiert?</span>${uiIcon('pen')}</button>
 <dialog id="writer" aria-labelledby="writer-title">
  <div class="panel-title"><h2 id="writer-title">Tagesupdate</h2><button type="button" id="done-writing">Zurück</button></div>
@@ -413,7 +419,7 @@ show(`
 <button class="panel-link" type="button" aria-label="Personen zuordnen">${uiIcon('circle')}<span id="selected-count"></span></button><dialog aria-label="Personen zuordnen"><div class="panel-title"><h2>Personen zuordnen</h2><button class="panel-close" type="button">Fertig</button></div><p>Namen im Text werden automatisch erkannt. Hier kannst du die Auswahl ändern.</p><div id="links"></div></dialog>
 ${mediaInput(true)}
 <button type="submit" class="primary" id="daily-update">Speichern</button></div>
-<p id="link-status"></p><p id="error" role="alert"></p><p id="saved-update" role="status"></p></form>
+<p id="link-status"></p><p id="error" role="alert"></p><p id="saved-update" role="status"></p></div></form>
 <div class="quick-actions"><button id="new" class="action-tile"><span class="action-icon">${uiIcon('person')}</span><strong>Neue Person</strong>${uiIcon('arrow')}</button><button id="new-event" class="action-tile"><span class="action-icon">${uiIcon('heart')}</span><strong>Neues Date dokumentieren</strong>${uiIcon('arrow')}</button></div>
 <section class="home-section"><div class="section-heading"><h2>Deine Personen</h2><button class="text-button" id="all">Alle ansehen ${uiIcon('arrow')}</button></div>${people.length?`<div class="people-preview">${people.slice(-3).reverse().map(p=>`<button class="person-row" data-person="${p.id}">${personAvatar(p)}<span><strong class="name-status"><span>${esc(p.nickname||p.alias)}</span>${statusDot(p)}</strong><small>${p.archived?'abgeschlossen':p.friend?'Nur Freunde':p.dates.length?p.dates.length+(p.dates.length===1?' Date':' Dates'):'Noch kein Date'}</small></span>${uiIcon('arrow')}</button>`).join('')}</div>`:emptyState('journal','Noch keine Personen','Neue Bekanntschaften und frühere Beziehungen findest du hier.')}</section>`);
 bind('new',add);bind('new-event',choosePerson);bind('all',()=>{archiveView=false;collectionMode='people';list()});bindJournal(returnTo);app.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>detail(people.find(p=>p.id===b.dataset.person)))}
